@@ -16,6 +16,7 @@
   --color-section: #F3F4F6;          /* lighter grey background */
   --color-surface: #FFFFFF;          /* cards, header, footer, sections */
   --color-border: #E5E7EB;           /* main borders */
+  --color-field-border: #858B96;     /* border of form fields: 3.4:1 on white (border is only 1.2:1, WCAG 1.4.11 asks 3:1) */
   --color-border-kanban: #FFE0E0;    /* kanban sections borders */
   --color-tag: #E5E7EB;              /* grey tags */
 

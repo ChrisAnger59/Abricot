@@ -31,7 +31,7 @@ export default function ProjectCard({ project, progress }: ProjectCardProps) {
         <article className="flex h-full flex-col gap-6 rounded-card border border-border bg-surface p-6">
             <div className="flex flex-col gap-2">
                 <h2 className="font-heading text-lg font-semibold text-black">
-                <Link href={`/projects/${project.id}`} className="hover:text-primary">
+                <Link href={`/projects/${project.id}`} className="hover:text-primary-text">
                     {project.name}
                 </Link>
                 </h2>

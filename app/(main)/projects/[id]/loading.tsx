@@ -1,6 +1,9 @@
+/**
+ * Waiting content of the page of a project.
+ */
 function ProjectDetailsPageLoading() {
     return (
-        <p>Chargement du projet ...</p>
+        <p role="status">Chargement du projet...</p>
     );
 }
 

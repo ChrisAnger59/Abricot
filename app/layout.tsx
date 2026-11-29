@@ -13,10 +13,14 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Abricot",
+  // %s is replaced by the title of the page, e.g. "Mes projets | Abricot" (WCAG 2.4.2)
+  title: { default: "Abricot", template: "%s | Abricot" },
   description: "SaaS de gestion de tâches (Next.js / typeScript)",
 };
 
+/**
+ * Root layout: fonts, theme and French as the language of the document.
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

@@ -102,7 +102,7 @@ export default function ContributorsSelect({ initialSelected = [], hint, error }
                 onChange={(event) => handleSearch(event.target.value)}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={describedBy || undefined}
-                className="rounded-btn border border-border bg-surface px-4 py-3 text-sm text-text placeholder:text-text-muted"
+                className="rounded-btn border border-field-border bg-surface px-4 py-3 text-sm text-text placeholder:text-text-muted"
             />
 
             {hint && (

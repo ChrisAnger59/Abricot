@@ -29,7 +29,7 @@ export default function TextAreaField({ id, label, error, required, hideLabel, .
                 aria-required={required ? true : undefined}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
-                className="rounded-btn border border-border bg-surface px-4 py-3 text-sm text-text placeholder:text-text-muted"
+                className="rounded-btn border border-field-border bg-surface px-4 py-3 text-sm text-text placeholder:text-text-muted"
                 {...textAreaProps}
             />
 

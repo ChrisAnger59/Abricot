@@ -53,7 +53,7 @@ export default function AssigneesSelect({ users, initialSelectedIds = [], error 
         >
             <legend className="mb-2 text-sm">Assigné à :</legend>
 
-            <details className="group rounded-btn border border-border">
+            <details className="group rounded-btn border border-field-border">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm [&::-webkit-details-marker]:hidden">
                     <span className={selectedUsers.length === 0 ? "text-text-muted" : "text-text"}>
                         {summary}

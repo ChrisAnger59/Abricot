@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+/** Displayed for a project that does not exist or that the user cannot access */
 export default function ProjectNotFound() {
     return (
         <section className="flex flex-col items-start gap-4">

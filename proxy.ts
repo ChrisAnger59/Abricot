@@ -1,5 +1,7 @@
 /**
- * Special Next.js file that is being execute before every requests
+ * Special Next.js file, executed before the requests listed in `config.matcher`.
+ *
+ * Optimistic check: it only looks for the session cookie, the API checks that the token is valid.
  */
 
 import { NextResponse, type NextRequest } from "next/server";
@@ -38,7 +40,8 @@ export const config = {
         "/login",
         "/register",
         "/dashboard",
-        "/projects",
+        // ":path*" also covers the page of one project (/projects/123)
+        "/projects/:path*",
         "/account"
     ]
 };

@@ -1,14 +1,18 @@
 import Link from 'next/link';
 import Logo from '@/components/Atoms/Logo';
 
+/**
+ * Footer of the signed-in pages: logo (back to the dashboard) and year.
+ * Not a <nav>: it holds no navigation, only the logo link already present in the header.
+ */
 function Footer() {
     return (
         <footer className="bg-surface shadow-header p-3">
-            <nav className="flex items-center justify-between px-6">
-                <Link href="/dashboard"><Logo color="black"/></Link>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 md:px-6">
+                <Link href="/dashboard" className="flex min-h-11 items-center"><Logo color="black"/></Link>
 
                 <p>Abricot 2026</p>
-            </nav>
+            </div>
         </footer>
     );
 }

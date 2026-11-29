@@ -6,6 +6,9 @@ interface ProjectContributorsProps {
     project: Project;
 }
 
+/**
+ * Banner of the project page: number of people, the owner and the contributors.
+ */
 export default function ProjectContributors({ project }: ProjectContributorsProps) {
     const otherMembers = getOtherMembers(project);
     const teamSize = 1 + otherMembers.length;

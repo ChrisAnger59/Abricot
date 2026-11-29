@@ -1,59 +1,60 @@
-// Ce fichier manipule le token : il ne doit jamais être envoyé au navigateur
+// This file handles the token: it must never be sent to the browser
 import { cookies } from "next/headers";
 
 /**
- * Gestion du cookie en session
- * Le token JWT renvoyé par l'API est stocké dans un cookie httpOnly(illisible par le js du navigateur)
- * Envoyé automatiquement au server Next à chaque requête (utilisable par le proxy et les composants serveur)
- * 
- * Seul fichier à connaitre le fonctionnement du cookie
- * Le reste de l'application passe uniquement par ces 3 fonctions
+ * Session cookie.
+ * The JWT returned by the API is stored in an httpOnly cookie (unreadable by the browser's
+ * JavaScript), sent automatically to the Next server with each request (usable by the proxy and
+ * the server components).
+ *
+ * This is the only file that knows how the cookie works: the rest of the application only uses
+ * these three functions.
  */
 
-/** Nom du cookie. Exporté pour être lu par le proxy (proxy.ts). Libre : l'API ne le voit jamais. */
+/** Name of the cookie. Exported to be read by the proxy (proxy.ts). Free: the API never sees it. */
 export const SESSION_COOKIE = "session_token";
 
-/** Durée de vie du cookie : 7 jours, comme le token (champ exp du JWT). */
+/** Lifetime of the cookie: 7 days, like the token (exp field of the JWT). */
 const SESSION_DURATION = 60 * 60 * 24 * 7; // 7 days
 
 
 /**
- * Enregistre le token dans le cookie de session
- * 
- * A appeler uniquement depuis une Server Action (ou proxy.ts)
- * Next interdit de modifier les cookies pendant l'affichage d'une page
- * 
- * @param token - Le JWT renvoyé par l'API à la connexion ou à l'inscription
+ * Saves the token in the session cookie.
+ *
+ * Only call it from a Server Action (or proxy.ts): Next forbids changing cookies while a page is
+ * being rendered (like "headers already sent" in PHP).
+ *
+ * @param token - The JWT returned by the API at sign-in or sign-up
  */
 export async function createSession(token: string) {
     const cookieStore = await cookies();
 
     cookieStore.set(SESSION_COOKIE, token, {
 
-        // Illisible par le JavaScript de la page : protège contre le vol du token (XSS)
+        // Unreadable by the page's JavaScript: protects against token theft (XSS)
         httpOnly: true,
 
-        // Envoyé uniquement en HTTPS, sauf en développement local (HTTP)
+        // Only sent over HTTPS, except in local development (HTTP)
         secure: process.env.NODE_ENV === "production",
 
-        // Jamais envoyé depuis un autre site, même via un lien : protège contre le CSRF.
-        // Conséquence : un utilisateur qui arrive par un lien externe doit se reconnecter.
+        // Never sent from another site, even through a link: protects against CSRF.
+        // Consequence: a user arriving from an external link has to sign in again.
         sameSite: "strict",
 
-        // Valable sur tout le site
+        // Valid on the whole site
         path: '/',
 
-        // Le cookie expire en même temps que le token (7 jours)
+        // The cookie expires at the same time as the token (7 days)
         maxAge: SESSION_DURATION
     });
 }
 
 
 /**
- * Lit le token dans le cookie de session
- * Peut être appelé partout côté serveur (pages, Server Actions, apiFetch)
- * 
- * @returns - Le token ou undefined si l'utilisateur n'est pas connecté
+ * Reads the token from the session cookie.
+ * Can be called anywhere on the server (pages, Server Actions, apiFetch).
+ *
+ * @returns The token, or undefined if the user is not signed in
  */
 export async function getToken() {
     const cookieStore = await cookies();
@@ -64,11 +65,10 @@ export async function getToken() {
 
 
 /**
- * Supprime le cookie de session (déconnexion)
- * 
- * Le token reste techniquement valide jusqu'à son expiration 
- * L'API ne garde aucune trace des connexions
- * Supprimer le cookie empêche seulement le site de l'utiliser
+ * Deletes the session cookie (sign-out).
+ *
+ * The token technically stays valid until it expires: the API keeps no record of the sessions.
+ * Deleting the cookie only stops this site from using it.
  */
 export async function deleteSession() {
     const cookieStore = await cookies();

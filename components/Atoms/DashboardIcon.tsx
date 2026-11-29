@@ -2,6 +2,9 @@ interface IconProps {
     className?: string;
 }
 
+/**
+ * Icon of the "Tableau de bord" navigation link. Decorative: the text carries the meaning.
+ */
 export default function DashboardIcon({ className }: IconProps) {
     return (
         <svg

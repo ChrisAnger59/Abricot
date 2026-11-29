@@ -11,7 +11,8 @@ The back-end is provided and must not be modified.
 
 ## Getting started
 
-Requirements: Node.js, and the provided back-end running on port 8000.
+Requirements: Node.js 20.9 or later, and the provided back-end running on port 8000.
+Create `front-end/.env.local` (see below), then open http://localhost:3000.
 
 ```bash
 # Back-end (port 8000)
@@ -52,6 +53,9 @@ Main choices:
 - **Authentication:** the JWT is stored in an `httpOnly` cookie. `proxy.ts` only checks that the cookie exists; the API checks that the token is valid.
 - **Server components by default.** `"use client"` is used as low as possible, only for interactivity.
 - **Forms:** Server Action + `useActionState`; all validation is done in the Server Action.
+- **Filters and views live in the URL**; the server reads them and renders the result.
+- **Errors:** expected ones are displayed by the components; unexpected ones are caught by `app/(main)/error.tsx`.
+- **Permissions** are enforced by the API; the interface only hides what would be refused.
 
 ## Features
 
@@ -77,4 +81,11 @@ Target: WCAG 2.1 level AA.
 - Semantic structure (one `<h1>` per page, logical heading order, lists for lists)
 - Keyboard navigation and visible focus; icon-only controls have an accessible name
 - Status is always written in full, never conveyed by color alone
-- Text colors checked against the 4.5:1 contrast ratio (some colors are darker than the mockup for this reason)
+- Text colors checked against the 4.5:1 contrast ratio and field borders against 3:1 (some colors are darker than the mockup for this reason)
+- "Skip to content" link, one title per page, form errors linked to their field, native `<dialog>` for modals
+- Responsive from 320 px to desktop, without horizontal scrolling
+- Not done: full screen reader testing
+
+## Not implemented
+
+Calendar view, project deletion, list of the projects with assigned tasks (third dashboard view of the specifications), sign-out button, password reset (not offered by the API).

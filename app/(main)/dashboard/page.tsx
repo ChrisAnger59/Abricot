@@ -3,6 +3,9 @@ import CreateProjectModal from "@/components/Modales/CreateProjectModal";
 import DashboardGreeting from "@/components/Molecules/DashboardGreeting";
 import DashboardContent from "@/components/Organisms/DashboardContent";
 import type { SearchParams } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Tableau de bord" };
 
 interface DashboardPageProps {
     // Passed down without being awaited: DashboardContent reads it inside a <Suspense>

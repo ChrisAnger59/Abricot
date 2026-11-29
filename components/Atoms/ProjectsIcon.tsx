@@ -2,6 +2,9 @@ interface IconProps {
     className?: string;
 }
 
+/**
+ * Icon of the "Projets" navigation link. Decorative: the text carries the meaning.
+ */
 export default function ProjectIcon({ className }: IconProps) {
     return (
         <svg

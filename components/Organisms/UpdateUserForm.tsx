@@ -12,14 +12,19 @@ interface ProfileFormProps {
 
 const initialState: FormState = {};
 
+/**
+ * Profile form: name, e-mail and, optionally, a new password.
+ */
+
 export default function UpdateUserForm({ user }: ProfileFormProps) {
     const [state, formAction, isPending] = useActionState(updateUser, initialState);
 
     return (
         <form action={formAction} className="flex flex-col gap-6">
             <div>
-                <h1 className="font-bold">Mon compte</h1>
-                <h2 className="text-text-muted">{user.name}</h2>
+                <h1 className="font-heading text-lg font-bold">Mon compte</h1>
+                {/* A paragraph: the name is not the title of a section */}
+                <p className="text-text-muted">{user.name}</p>
             </div>
             <FormField
                 id="name"

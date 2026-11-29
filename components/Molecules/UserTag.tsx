@@ -16,6 +16,9 @@ interface UserTagProps {
     variant?: UserTagVariant;
 }
 
+/**
+ * A person shown as their initials followed by a label (name or role).
+ */
 export default function UserTag({ name, label, variant = "default" }: UserTagProps) {
     return (
         <span className="flex items-center gap-1">
