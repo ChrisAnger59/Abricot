@@ -2,8 +2,8 @@
 
 import { refresh } from "next/cache";
 import { apiFetch, getFieldErrors } from "@/lib/api";
-import { getString, validateTaskForm } from "@/lib/validation";
-import type { FormState, TaskData } from "@/types/api";
+import { AI_MAX_PROPOSALS, getString, isRecord, validateGeneratedTask, validateTaskForm } from "@/lib/validation";
+import type { CreationResult, FormState, GeneratedTask, TaskData } from "@/types/api";
 
 /**
  * Reads the fields of the task form (shared by createTask and updateTask).
@@ -87,6 +87,66 @@ export async function createTask(projectId: string, _prevState: FormState, formD
     refresh();
 
     return { success: "Tâche créée avec succès !" };
+}
+
+/**
+ * Creates the proposals of the AI that the user kept.
+ *
+ * The browser sends them back after review and edition: every task is checked again here, and
+ * nothing is created if one of them is invalid.
+ *
+ * NOTE: the API has no route to create several tasks: one POST per task. They are sent one after
+ * the other (`await` in a loop) to keep their order; the loop stops at the first failure, and the
+ * ids of the tasks already created are returned so that only the others stay on screen.
+ *
+ * @param projectId - Id of the project
+ * @param tasks - The proposals to create
+ */
+export async function createGeneratedTasks(projectId: string, tasks: GeneratedTask[]): Promise<CreationResult> {
+    // A Server Action can be called with any value: the type is not a guarantee at run time
+    const isValidList = Array.isArray(tasks) && tasks.length > 0 && tasks.length <= AI_MAX_PROPOSALS
+        && tasks.every((task) =>
+            isRecord(task)
+            && typeof task.id === "string"
+            && typeof task.title === "string"
+            && typeof task.description === "string"
+            && typeof task.priority === "string"
+            && typeof task.dueDate === "string"
+            && Object.keys(validateGeneratedTask(task.title.trim(), task.description.trim(), task.priority, task.dueDate)).length === 0
+        );
+
+    if (!isValidList) {
+        return { createdIds: [], message: "Certaines tâches sont invalides : vérifiez-les avant de les ajouter." };
+    }
+
+    const createdIds: string[] = [];
+    let failureMessage: string | undefined;
+
+    for (const task of tasks) {
+        const result = await apiFetch<TaskData>(`${getProjectPath(projectId)}/tasks`, {
+            method: "POST",
+            body: JSON.stringify({
+                title: task.title.trim(),
+                description: task.description.trim(),
+                priority: task.priority,
+                // An undefined property is left out of the JSON: no due date
+                dueDate: task.dueDate || undefined,
+            }),
+        });
+
+        if (!result.success) {
+            failureMessage = result.message;
+            break;
+        }
+
+        createdIds.push(task.id);
+    }
+
+    if (createdIds.length > 0) {
+        refresh();
+    }
+
+    return { createdIds, message: failureMessage };
 }
 
 /**

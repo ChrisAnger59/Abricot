@@ -10,7 +10,7 @@
  * In a "use server" file, only async Server Actions can be exported.
  */
 
-import type { TaskStatus } from "@/types/api";
+import type { GeneratedTask, TaskPriority, TaskStatus } from "@/types/api";
 
 // API message for any password rule that is not met
 const PASSWORD_RULES_MESSAGE = "Le mot de passe doit contenir au moins 8 caractères, une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial (@$!%*?&)"
@@ -293,6 +293,107 @@ export function validateTaskForm(title: string, description: string, dueDate: st
     }
 
     return errors;
+}
+
+
+// Limits of the AI generation (client and server)
+export const AI_PROMPT_MIN_LENGTH = 3;
+export const AI_PROMPT_MAX_LENGTH = 1000;
+/** Most tasks kept from one answer of the AI */
+export const AI_MAX_TASKS_PER_ANSWER = 10;
+/** Most proposals that can wait in the modal (several requests add up) */
+export const AI_MAX_PROPOSALS = 30;
+
+/** Priorities the API accepts, from the least to the most urgent */
+export const TASK_PRIORITIES = ["LOW", "MEDIUM", "HIGH", "URGENT"] as const;
+
+/** Type guard: tells TypeScript that an unknown value is one of the task priorities */
+export function isTaskPriority(value: unknown): value is TaskPriority {
+    return TASK_PRIORITIES.some((priority) => priority === value);
+}
+
+/** Type guard: an unknown value that is an object whose properties can be read */
+export function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+
+/**
+ * Checks the request written to the AI.
+ *
+ * @param prompt - The request, already trimmed
+ * @returns The message to display, or "" if the request is valid
+ */
+export function validateAiPrompt(prompt: string): string {
+    if (prompt.length < AI_PROMPT_MIN_LENGTH) {
+        return "Décrivez votre besoin en 3 caractères minimum";
+    }
+
+    if (prompt.length > AI_PROMPT_MAX_LENGTH) {
+        return "Votre demande ne peut pas dépasser 1000 caractères";
+    }
+
+    return "";
+}
+
+
+/**
+ * Checks a proposal of the AI, as displayed or edited before creation.
+ * Same rules as the task form, except the due date, which is optional here: the AI does not know
+ * the calendar of the project, so it proposes none.
+ *
+ * @returns An errors object indexed by field name, empty if everything is valid.
+ */
+export function validateGeneratedTask(title: string, description: string, priority: string, dueDate: string): Record<string, string> {
+    // The date and the status are replaced by valid values: only the title and description matter
+    const errors = validateTaskForm(title, description, "2000-01-01", "TODO");
+
+    if (!isTaskPriority(priority)) {
+        errors.priority = "Priorité invalide";
+    }
+
+    if (dueDate !== "" && !isValidDateInput(dueDate)) {
+        errors.dueDate = "Format de date invalide";
+    }
+
+    return errors;
+}
+
+
+/**
+ * Reads the answer of the AI, which is never trusted: the service is asked to follow a schema,
+ * but everything is checked again here.
+ *
+ * - The expected shape is { tasks: [{ title, description, priority }] }.
+ * - A task without a valid title or description is left out.
+ * - An unknown priority becomes "MEDIUM" (the default of the API): not worth losing the task.
+ * - Other properties are ignored: only the three expected ones are copied.
+ * - At most AI_MAX_TASKS_PER_ANSWER tasks are kept.
+ *
+ * @param value - The parsed JSON of the answer, of unknown shape
+ * @returns The valid tasks; an empty array if there is none
+ */
+export function parseAiTasks(value: unknown): Pick<GeneratedTask, "title" | "description" | "priority">[] {
+    if (!isRecord(value) || !Array.isArray(value.tasks)) {
+        return [];
+    }
+
+    // `flatMap` returns zero or one element per item: it filters and transforms in one pass
+    const tasks = value.tasks.flatMap((item: unknown) => {
+        if (!isRecord(item) || typeof item.title !== "string" || typeof item.description !== "string") {
+            return [];
+        }
+
+        const title = item.title.trim();
+        const description = item.description.trim();
+        const priority = isTaskPriority(item.priority) ? item.priority : "MEDIUM";
+
+        const errors = validateGeneratedTask(title, description, priority, "");
+
+        return Object.keys(errors).length > 0 ? [] : [{ title, description, priority }];
+    });
+
+    return tasks.slice(0, AI_MAX_TASKS_PER_ANSWER);
 }
 
 

@@ -9,6 +9,8 @@ interface ModalProps {
     onClose: () => void;
     // Title of the modal, also its accessible name
     title: string;
+    // Optional decorative icon displayed before the title (not part of the accessible name)
+    titleIcon?: React.ReactNode;
     children: React.ReactNode;
 }
 
@@ -26,7 +28,7 @@ interface ModalProps {
  * - The close button is last in the DOM (placed at the top right with CSS), so that the
  *   focus goes to the first field when the modal opens, not to the cross.
  */
-export default function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export default function Modal({ isOpen, onClose, title, titleIcon, children }: ModalProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     // Unique id, to link the dialog to its title with aria-labelledby
     const titleId = useId();
@@ -55,7 +57,8 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
         >
             {isOpen && (
                 <>
-                    <h2 id={titleId} className="mb-6 pr-10 font-heading text-lg font-bold text-text">
+                    <h2 id={titleId} className="mb-6 flex items-center gap-2 pr-10 font-heading text-lg font-bold text-text">
+                        {titleIcon}
                         {title}
                     </h2>
 
