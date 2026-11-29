@@ -8,6 +8,10 @@ import type { FormState } from "@/types/api";
 
 const initialState: FormState = {};
 
+/**
+ * Sign-up form. `autoComplete` tells the browser the purpose of each field (WCAG 1.3.5).
+ */
+
 export default function RegisterForm() {
   const [state, formAction, isPending] = useActionState(register, initialState);
 
@@ -22,6 +26,7 @@ export default function RegisterForm() {
             label="Email"
             type="email"
             name="email"
+            autoComplete="email"
             defaultValue={state.values?.email}
             error={state.fieldErrors?.email}
             required
@@ -32,6 +37,7 @@ export default function RegisterForm() {
             label="Mot de passe"
             type="password"
             name="password"
+            autoComplete="new-password"
             error={state.fieldErrors?.password}
             required
         />
@@ -41,6 +47,7 @@ export default function RegisterForm() {
             label="Nom et Prénom"
             type="text"
             name="name"
+            autoComplete="name"
             defaultValue={state.values?.name}
             error={state.fieldErrors?.name}
             required
@@ -51,7 +58,7 @@ export default function RegisterForm() {
         }
 
         <button className="rounded-btn bg-dark text-surface p-4" disabled={isPending}>
-            {isPending ? "inscription..." : "S'Inscrire"}
+            {isPending ? "Inscription…" : "S'Inscrire"}
         </button>
     </form>
   );

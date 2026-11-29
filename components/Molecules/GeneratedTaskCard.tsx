@@ -99,7 +99,7 @@ export default function GeneratedTaskCard({ task, isEditing, onEdit, onCancel, o
                         id={`ai-${task.id}-priority`}
                         name="priority"
                         defaultValue={task.priority}
-                        className="min-h-11 rounded-btn border border-border bg-surface px-4 text-sm"
+                        className="min-h-11 rounded-btn border border-field-border bg-surface px-4 text-sm"
                     >
                         {TASK_PRIORITIES.map((priority) => (
                             <option key={priority} value={priority}>{PRIORITY_LABELS[priority]}</option>

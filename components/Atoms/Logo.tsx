@@ -23,6 +23,9 @@ const logoWidth : Record<LogoSize, number> = {
     large : 252
 };
 
+/**
+ * Abricot logo, in the color and size asked for.
+ */
 function Logo({ color = "orange", size = "medium" } : LogoProps) {
     return (
         <Image

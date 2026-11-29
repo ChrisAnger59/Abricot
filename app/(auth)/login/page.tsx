@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Connexion",
 };
 
+/**
+ * Sign-in page.
+ */
 export default function LoginPage() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-10 h-full justify-around">
@@ -16,7 +19,7 @@ export default function LoginPage() {
 
       <p className="text-sm">
         Pas encore de compte ?{" "}
-        <Link href="/register" className="text-primary underline">
+        <Link href="/register" className="text-primary-text underline">
           Créer un compte
         </Link>
       </p>

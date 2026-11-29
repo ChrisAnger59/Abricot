@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState } from "react";
-import Link from "next/link";
 import FormField from "@/components/Atoms/FormField";
 import { login } from "@/lib/actions/auth";
 import Alert from "@/components/Atoms/Alert";
@@ -9,6 +8,11 @@ import type { FormState } from "@/types/api";
 
 
 const initialState: FormState = {};
+
+/**
+ * Sign-in form.
+ * No "forgotten password" link, unlike the mockup: the API has no way to reset a password.
+ */
 
 export default function LoginForm() {
   const [state, formAction, isPending] = useActionState(login, initialState);
@@ -51,7 +55,6 @@ export default function LoginForm() {
           {isPending ? "Connexion…" : "Se connecter"}
         </button>
 
-        <Link href="#" className="text-primary underline text-center">Mot de passe oublié?</Link>
         
       </form>
   );

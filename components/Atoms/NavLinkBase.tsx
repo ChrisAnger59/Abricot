@@ -15,7 +15,7 @@ export default function NavLinkBase({ href, children, isActive }: NavLinkBasePro
         <Link 
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-btn px-12 py-4 text-sm ${isActive ? "bg-dark text-white" : "text-primary"}`}
+            className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-btn px-3 py-3 text-sm md:flex-none md:gap-3 md:px-5 lg:px-12 lg:py-4 ${isActive ? "bg-dark text-white" : "text-primary-text"}`}
         >
             {children}
         </Link>

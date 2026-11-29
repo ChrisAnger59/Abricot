@@ -1,6 +1,9 @@
+/**
+ * Waiting content of the signed-in pages.
+ */
 function LoadingMainPages(){
     return (
-        <p>Chargement de la page...</p>
+        <p role="status">Chargement de la page...</p>
     );
 }
 

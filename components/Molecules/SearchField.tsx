@@ -48,7 +48,7 @@ export default function SearchField({ id, label, placeholder, value, onChange, o
                 placeholder={placeholder}
                 maxLength={MAX_SEARCH_LENGTH}
                 autoComplete="off"
-                className="min-h-11 w-full rounded-btn border border-border bg-surface py-2 pr-12 pl-4 text-sm text-text placeholder:text-text-muted [&::-webkit-search-cancel-button]:appearance-none"
+                className="min-h-11 w-full rounded-btn border border-field-border bg-surface py-2 pr-12 pl-4 text-sm text-text placeholder:text-text-muted [&::-webkit-search-cancel-button]:appearance-none"
             />
 
             <SearchIcon className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-text-muted" />

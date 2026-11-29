@@ -11,7 +11,7 @@ const AVATAR_SIZES: Record<AvatarSize, string> = {
 const AVATAR_VARIANTS: Record<AvatarVariant, string> = {
     default: "bg-tag text-text",
     highlighted: "bg-primary-light text-dark",
-    active: "bg-primary text-white"
+    active: "bg-primary-strong text-white"
 }
 
 interface AvatarProps {
@@ -22,8 +22,8 @@ interface AvatarProps {
 
 
 /**
- * Cercle affichant les initiales d'une personne.
- * Le nom complet est transmis aux lecteurs d'écran via aria-label.
+ * Circle showing the initials of a person.
+ * The full name is given to screen readers with aria-label.
  */
 export default function Avatar({ name, size = "small", variant = "default" }: AvatarProps) {
 

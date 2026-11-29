@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Inscription",
 };
 
+/**
+ * Sign-up page.
+ */
 function RegisterPage() {
     return (
         <div className="flex w-full max-w-sm flex-col gap-10 h-full justify-around">
@@ -16,7 +19,7 @@ function RegisterPage() {
 
             <p className="text-sm text-center">
                 Déjà inscrit ?{" "}
-                <Link href="/login" className="text-primary underline">
+                <Link href="/login" className="text-primary-text underline">
                     Se connecter
                 </Link>
             </p>

@@ -9,6 +9,10 @@ interface FormFieldProps extends ComponentProps<"input"> {
     required?: boolean;
 }
 
+/**
+ * Labelled input with its error message, linked together for screen readers
+ * (aria-describedby, aria-invalid). Accepts every attribute of a native <input>.
+ */
 function FormField({ id, label, error, required, ...inputProps } : FormFieldProps) {
     const errorId = `${id}-error`;
 
@@ -24,7 +28,7 @@ function FormField({ id, label, error, required, ...inputProps } : FormFieldProp
                 aria-required={required ? true : undefined}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
-                className="rounded-btn border border-border bg-surface px-4 py-3 text-sm"
+                className="rounded-btn border border-field-border bg-surface px-4 py-3 text-sm"
                 {...inputProps}
             />
 

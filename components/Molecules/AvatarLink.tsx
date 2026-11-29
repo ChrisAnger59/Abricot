@@ -8,6 +8,10 @@ interface AvatarLinkProps {
     name: string;
 }
 
+/**
+ * Avatar linking to the account page, highlighted when that page is displayed.
+ * Client component for usePathname.
+ */
 export default function AvatarLink({ name }: AvatarLinkProps) {
     const pathname = usePathname();
     const isActive = pathname === "/account";

@@ -197,7 +197,7 @@ export default function AiTaskGenerator({ projectId, isOpen, onClose }: AiTaskGe
                         Décrivez les tâches que vous souhaitez ajouter
                     </label>
 
-                    <div className="flex items-center gap-2 rounded-full bg-page py-1 pr-1 pl-4">
+                    <div className="flex items-center gap-2 rounded-full border border-field-border bg-page py-1 pr-1 pl-4">
                         <input
                             ref={promptRef}
                             id="ai-prompt"

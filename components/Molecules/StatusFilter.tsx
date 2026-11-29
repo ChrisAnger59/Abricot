@@ -37,7 +37,7 @@ export default function StatusFilter({ id, label, value, onChange }: StatusFilte
                     const selected = event.target.value;
                     onChange(isTaskStatus(selected) ? selected : "");
                 }}
-                className="min-h-11 w-full rounded-btn border border-border bg-surface px-4 text-sm text-text sm:w-auto"
+                className="min-h-11 w-full rounded-btn border border-field-border bg-surface px-4 text-sm text-text sm:w-auto"
             >
                 <option value="">Tous les statuts</option>
 

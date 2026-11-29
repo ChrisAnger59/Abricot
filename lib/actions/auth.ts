@@ -55,7 +55,6 @@ export async function login(_prevState: FormState, formData: FormData): Promise<
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password })
     });
-    console.log("Appel de l'API");
 
     result = await response.json();
 
@@ -121,7 +120,6 @@ export async function register(_prevState: FormState, formData: FormData): Promi
       body: JSON.stringify({ email, password, name})
     });
 
-    console.log("Appel de l'API");
 
     result = await response.json();
 
