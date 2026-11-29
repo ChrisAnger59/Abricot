@@ -155,6 +155,33 @@ export interface UsersData {
 export type TaskStatus = "TODO" | "IN_PROGRESS" | "DONE" | "CANCELLED";
 export type TaskPriority = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
 
+/**
+ * Task proposed by the AI, reviewed by the user before being created.
+ * It does not exist in the API yet.
+ */
+export interface GeneratedTask {
+    // Temporary id, only used to tell the proposals apart on screen (React `key`)
+    id: string;
+    title: string;
+    description: string;
+    priority: TaskPriority;
+    // "YYYY-MM-DD", or "" when the user gave no due date (the AI never proposes one)
+    dueDate: string;
+}
+
+/** Answer of the generateTasks Server Action: either proposals, or a message to display */
+export type GenerationResult =
+    | { success: true; tasks: GeneratedTask[] }
+    | { success: false; message: string };
+
+/** Answer of the createGeneratedTasks Server Action */
+export interface CreationResult {
+    // Ids (temporary ones) of the proposals that now exist as tasks
+    createdIds: string[];
+    // Present when at least one proposal could not be created
+    message?: string;
+}
+
 /** User assigned to a task */
 export interface TaskAssignee {
     id: string;

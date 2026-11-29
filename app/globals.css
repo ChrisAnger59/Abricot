@@ -5,6 +5,7 @@
   --color-primary: #D3590B;          /* orange from Logo, links, icons, IA button */
   --color-primary-light: #FFE8D9;    /* pale orange : avatar, active span, profile logo */
   --color-primary-text: #A84405;     /* orange for TEXT: 5.1:1 on primary-light, 6:1 on white (primary itself: 3.4:1 / 4.0:1) */
+  --color-primary-strong: #A84405;   /* orange BACKGROUND under white text, e.g. the "IA" button: 6:1 (primary: 4.0:1) */
 
 
   --color-dark: #0F0F0F;             /* black button, active nav, titles */

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { getCurrentUser } from "@/lib/user";
 import { getOtherMembers, getTeamUsers, parseTaskFilters, type SearchParams } from "@/lib/utils";
+import AiTaskModal from "@/components/Modales/AiTaskModal";
 import CreateTaskModal from "@/components/Modales/CreateTaskModal";
 import EditProjectModal from "@/components/Modales/EditProjectModal";
 import Alert from "@/components/Atoms/Alert";
@@ -88,7 +89,10 @@ export default async function ProjectDetails({ params, searchParams }: ProjectDe
                     </div>
                 </div>
 
-                <CreateTaskModal projectId={project.id} users={teamUsers} />
+                <div className="flex flex-wrap items-center gap-2">
+                    <CreateTaskModal projectId={project.id} users={teamUsers} />
+                    <AiTaskModal projectId={project.id} />
+                </div>
             </section>
 
             <ProjectContributors project={project} />

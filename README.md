@@ -34,6 +34,7 @@ Create `front-end/.env.local` (never committed):
 | Variable | Purpose |
 |---|---|
 | `API_URL` | Base URL of the back-end API (e.g. `http://localhost:8000`). Server-side only: no `NEXT_PUBLIC_` prefix. |
+| `GEMINI_API_KEY` | Key of the Google Gemini API, used by the AI task generation ([create one](https://aistudio.google.com/apikey)). Secret, server-side only: no `NEXT_PUBLIC_` prefix. Without it, the rest of the application works. The free tier is for demonstration only: Google's terms require the paid service for users in Europe. |
 
 ## Architecture
 
@@ -65,6 +66,7 @@ Main choices:
 - Real project progress on the project cards (tasks done out of tasks, cancelled ones left out), computed on the server with one API call per project
 - Dashboard (list view): the tasks assigned to the signed-in user, sorted by priority (cancelled ones last), with the same URL-based search and status filter as the project page
 - Dashboard (Kanban view, `?view=kanban`): the assigned tasks due this month in three columns (to do, in progress, done) with their count; cancelled and undated tasks are left out
+- AI task generation (Google Gemini, called by the Next server only): the user describes a need, reviews, edits or removes the proposed tasks, then adds them to the project; the answer of the model is constrained by a JSON schema and validated again by the application
 - Generic `Modal` component built on the native `<dialog>` element (used for projects and tasks)
 - Shared confirmation message (`FlashMessageProvider`): centered, dismissible and self-closing, announced to screen readers
 
